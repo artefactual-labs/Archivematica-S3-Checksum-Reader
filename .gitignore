@@ -1,0 +1,9 @@
+/am-s3-get-checksums
+/archivematica-s3-checksum-reader
+/crc64nvmesum
+/checksums.csv
+dist/
+bin/
+*.test
+*.out
+coverage.out
