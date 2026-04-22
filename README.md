@@ -8,11 +8,9 @@ It does not write, copy, or delete objects.
 
 ## Quick Start
 
-1. Install the binary:
+1. Download the release asset for your platform from GitHub Releases.
 
-```bash
-sudo make install
-```
+   On Linux, you can also install the Debian or RPM package from the same release page.
 
 2. Confirm the available flags:
 
@@ -29,6 +27,15 @@ am-s3-get-checksums \
   -path aip \
   -out checksums.csv
 ```
+
+The GitHub release publishes both binaries as separate assets:
+
+- `am-s3-get-checksums`
+- `crc64nvmesum`
+
+Linux releases also include `.deb` and `.rpm` packages for both binaries.
+
+If you want to build from source instead of using a release asset, see the optional build section at the end of this page.
 
 ## CLI Overview
 
@@ -60,13 +67,6 @@ am-s3-get-checksums https://s3.amazonaws.com my-bucket -out checksums.csv
 Run `am-s3-get-checksums --help` for the full flag list and examples.
 
 If you prefer an explicit install path, `make install` places the binary in `/usr/local/bin/am-s3-get-checksums` by default.
-
-## Releases
-
-GitHub releases publish both binaries as separate assets:
-
-- `am-s3-get-checksums`
-- `crc64nvmesum`
 
 ## CRC64/NVME Helper
 
@@ -219,4 +219,20 @@ am-s3-get-checksums \
   -endpoint-url https://<your-bucket-endpoint-IP-or-FQDN> \
   -bucket my-bucket \
   -out checksums.csv
+```
+
+## Build From Source
+
+If you want to build the binaries locally instead of using GitHub Releases:
+
+```bash
+make build
+make build-checksum
+```
+
+To install them under `/usr/local/bin`:
+
+```bash
+sudo make install
+sudo make install-checksum
 ```

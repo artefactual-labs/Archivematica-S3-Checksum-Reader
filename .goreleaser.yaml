@@ -35,6 +35,36 @@ archives:
     format: binary
     name_template: "{{ .Binary }}_{{ .Os }}_{{ .Arch }}"
 
+nfpms:
+  - id: am-s3-get-checksums
+    package_name: am-s3-get-checksums
+    formats:
+      - deb
+      - rpm
+    vendor: Artefactual Systems Inc.
+    homepage: https://github.com/artefactual-labs/Archivematica-S3-Checksum-Reader
+    maintainer: Artefactual Systems Inc. <info@artefactual.com>
+    description: Read-only CLI for exporting Archivematica S3 object metadata and checksum fields to CSV.
+    license: AGPL-3.0-or-later
+    bindir: /usr/local/bin
+    file_name_template: "{{ .ConventionalFileName }}"
+    ids:
+      - default
+  - id: crc64nvmesum
+    package_name: crc64nvmesum
+    formats:
+      - deb
+      - rpm
+    vendor: Artefactual Systems Inc.
+    homepage: https://github.com/artefactual-labs/Archivematica-S3-Checksum-Reader
+    maintainer: Artefactual Systems Inc. <info@artefactual.com>
+    description: Local CRC64/NVME checksum helper for comparing files with S3 checksum metadata.
+    license: AGPL-3.0-or-later
+    bindir: /usr/local/bin
+    file_name_template: "{{ .ConventionalFileName }}"
+    ids:
+      - crc64nvmesum
+
 checksum:
   name_template: checksums.txt
 
