@@ -1,4 +1,4 @@
-module archivematica-s3-checksum-reader
+module github.com/artefactual-labs/archivematica-s3-checksum-reader
 
 go 1.23.0
 
